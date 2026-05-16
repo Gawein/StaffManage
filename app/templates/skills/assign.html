@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ staff.name }} のスキル管理</h2>
+
+<h3 style="margin-top:24px;">保有スキル</h3>
+{% if staff.staff_skills %}
+<table>
+  <thead>
+    <tr><th>スキル名</th><th>カテゴリ</th><th>レベル</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for ss in staff.staff_skills %}
+    <tr>
+      <td>{{ ss.skill.name }}</td>
+      <td>{{ ss.skill.category }}</td>
+      <td>{{ ss.level }}</td>
+      <td>
+        <form class="inline" method="post" action="/skills/unassign/{{ ss.id }}">
+          <input type="hidden" name="staff_id" value="{{ staff.id }}">
+          <button class="btn btn-sm btn-danger" type="submit">削除</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p style="color:#888;">まだスキルが登録されていません。</p>
+{% endif %}
+
+<h3 style="margin-top:24px;">スキルを追加</h3>
+<form method="post" action="/skills/assign/{{ staff.id }}">
+  <div class="form-group">
+    <label>スキル</label>
+    <select name="skill_id" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:4px;">
+      {% for skill in skills %}
+      <option value="{{ skill.id }}">{{ skill.name }}（{{ skill.category }}）</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-group">
+    <label>レベル</label>
+    <select name="level" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:4px;">
+      {% for level in levels %}
+      <option value="{{ level }}">{{ level }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary" type="submit">追加</button>
+    <a href="/" class="btn" style="background:#ccc;">戻る</a>
+  </div>
+</form>
+{% endblock %}

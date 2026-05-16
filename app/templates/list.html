@@ -23,6 +23,7 @@
       <td>{{ s.email }}</td>
       <td>{{ s.hire_date }}</td>
       <td>
+        <a href="/skills/assign/{{ s.id }}" class="btn btn-sm" style="background:#27ae60;color:white;">スキル</a>
         <a href="/staff/{{ s.id }}/edit" class="btn btn-sm btn-primary">編集</a>
         <form class="inline" method="post" action="/staff/{{ s.id }}/delete"
               onsubmit="return confirm('{{ s.name }} を削除しますか？')">

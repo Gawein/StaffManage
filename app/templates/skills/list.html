@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="/skills/new" class="btn btn-primary">+ スキルを追加</a>
+
+{% if skills %}
+<table>
+  <thead>
+    <tr><th>スキル名</th><th>カテゴリ</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for s in skills %}
+    <tr>
+      <td>{{ s.name }}</td>
+      <td>{{ s.category }}</td>
+      <td>
+        <form class="inline" method="post" action="/skills/{{ s.id }}/delete"
+              onsubmit="return confirm('{{ s.name }} を削除しますか？')">
+          <button class="btn btn-sm btn-danger" type="submit">削除</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p style="margin-top:20px; color:#888;">スキルが登録されていません。</p>
+{% endif %}
+{% endblock %}
