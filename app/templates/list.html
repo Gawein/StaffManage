@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="/staff/new" class="btn btn-primary">+ 職員を追加</a>
+
+{% if staff %}
+<table>
+  <thead>
+    <tr>
+      <th>氏名</th>
+      <th>部署</th>
+      <th>役職</th>
+      <th>メール</th>
+      <th>入社日</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for s in staff %}
+    <tr>
+      <td>{{ s.name }}</td>
+      <td>{{ s.department }}</td>
+      <td>{{ s.role }}</td>
+      <td>{{ s.email }}</td>
+      <td>{{ s.hire_date }}</td>
+      <td>
+        <a href="/staff/{{ s.id }}/edit" class="btn btn-sm btn-primary">編集</a>
+        <form class="inline" method="post" action="/staff/{{ s.id }}/delete"
+              onsubmit="return confirm('{{ s.name }} を削除しますか？')">
+          <button class="btn btn-sm btn-danger" type="submit">削除</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p style="margin-top:20px; color:#888;">職員が登録されていません。</p>
+{% endif %}
+{% endblock %}
