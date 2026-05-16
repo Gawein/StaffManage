@@ -14,12 +14,12 @@ templates = Jinja2Templates(directory="app/templates")
 @router.get("/")
 def staff_list(request: Request, db: Session = Depends(get_db)):
     staff = db.query(Staff).all()
-    return templates.TemplateResponse("list.html", {"request": request, "staff": staff})
+    return templates.TemplateResponse(request, "list.html", {"staff": staff})
 
 
 @router.get("/staff/new")
 def new_staff_form(request: Request):
-    return templates.TemplateResponse("form.html", {"request": request, "staff": None})
+    return templates.TemplateResponse(request, "form.html", {"staff": None})
 
 
 @router.post("/staff/new")
@@ -40,7 +40,7 @@ def create_staff(
 @router.get("/staff/{staff_id}/edit")
 def edit_staff_form(staff_id: int, request: Request, db: Session = Depends(get_db)):
     staff = db.query(Staff).filter(Staff.id == staff_id).first()
-    return templates.TemplateResponse("form.html", {"request": request, "staff": staff})
+    return templates.TemplateResponse(request, "form.html", {"staff": staff})
 
 
 @router.post("/staff/{staff_id}/edit")
