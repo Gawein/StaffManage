@@ -19,6 +19,14 @@ def list_staff():
     for staff in staff_list:
         print(f"- {staff['name']} ({staff['department']})")
 
+def get_staff_by_department(department):
+    members = [s for s in staff_list if s["department"] == department]
+    if not members:
+        print(f"No staff in {department}.")
+        return
+    for staff in members:
+        print(f"- {staff['name']}")
+
 if __name__ == "__main__":
     add_staff("Alice", "Engineering")
     add_staff("Bob", "HR")
